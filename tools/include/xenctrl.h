@@ -2680,6 +2680,18 @@ int xc_domain_set_memory_claims(xc_interface *xch, uint32_t domid,
                                 const xen_domctl_memory_claim_t *claims,
                                 uint32_t nr_claims);
 
+/*
+ * Get the memory claims of a domain.
+ * *nr_claims is the array capacity on input and the number of entries
+ * returned on success. If the capacity is too small, fail with errno set
+ * to ENOBUFS, set *nr_claims to the required size in entries, and leave the
+ * array unchanged. Pass NULL for claims and set *nr_claims to zero to
+ * query the count.
+ */
+int xc_domain_get_memory_claims(xc_interface *xch, uint32_t domid,
+                                xen_domctl_memory_claim_t *claims,
+                                uint32_t *nr_claims);
+
 #if defined(__arm__) || defined(__aarch64__)
 int xc_dt_overlay(xc_interface *xch, void *overlay_fdt,
                   uint32_t overlay_fdt_size, uint8_t overlay_op);
