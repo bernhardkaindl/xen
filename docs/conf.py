@@ -63,6 +63,14 @@ needs_sphinx = '1.4'
 # ones.
 extensions = []
 
+# Markdown to reStructuredText conversion using M2R2
+try:
+    import m2r2
+
+    extensions.append("m2r2")
+except ImportError:
+    pass
+
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
 
