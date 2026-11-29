@@ -1,4 +1,4 @@
-# Non-Cooperative Migration of Guests on Xen
+# Non-Coop Migration
 
 ## Background
 
@@ -231,7 +231,7 @@ and then restore it after migration. Thus to avoid the need for such
 explicit action by the guest, one or more new save records will be required
 to migrate the contents of the grant table.
 
-# Outline Proposal
+## Outline Proposal
 
 * PV backend drivers will be modified to unilaterally re-establish
 connection to a frontend if the backend state node is restored with value 4
