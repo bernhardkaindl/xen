@@ -17,3 +17,4 @@ and for those interested in the internal workings of Xen.
    non-cooperative-migration
    qemu-deprivilege
    xenstore-migration
+   cache-coloring
