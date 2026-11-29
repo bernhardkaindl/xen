@@ -10,8 +10,9 @@ and for those interested in the internal workings of Xen.
 
 .. toctree::
    :maxdepth: 2
-   :numbered: 4
+   :numbered: 2
 
+   claims/index
    nested-svm
    launch/index
    non-cooperative-migration
