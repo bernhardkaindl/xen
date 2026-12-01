@@ -1,4 +1,4 @@
-# Nested SVM (AMD) CPUID requirements
+# Nested SVM
 
 The first step in making nested SVM production-ready is to make sure
 that all features are implemented and well-tested.  To make this
@@ -7,10 +7,12 @@ nested virt to a specific subset of host and guest features.  This
 document describes the criteria for deciding on features, and the
 rationale behind each feature.
 
+## CPUID requirements
+
 For AMD, all virtualization-related features can be found in CPUID
 leaf 8000000A:edx
 
-# Criteria
+### Criteria
 
 - Processor support: At a minimum we want to support processors from
   the last 5 years.  All things being equal, we'd prefer to cover
@@ -36,7 +38,7 @@ leaf 8000000A:edx
   L0 / L1 CPUID bits that are faster than slower.
 
 
-# Bits
+### Bits
 
 - 0 `NP` *Nested Paging*: Required both for L0 and L1.
 

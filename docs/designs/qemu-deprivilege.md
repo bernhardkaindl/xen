@@ -1,4 +1,5 @@
-# Introduction
+# Unprivileged Qemu
+## Introduction
 
 The goal of deprilvileging qemu is this: Even if there is a bug (for
 example in qemu) which permits a domain to gain control of the device
@@ -13,7 +14,7 @@ vectors which they close); others are "just in case" (that is, there
 are no known attack vectors, but we perform the restrictions to reduce
 the possibility of unknown attack vectors).
 
-# Restrictions done
+## Restrictions done
 
 The following restrictions are currently implemented.
 
@@ -203,7 +204,7 @@ Since this will kill all other `reaper_uid` processes as well, we must
 either allocate a separate `reaper_uid` per domain, or use locking to
 ensure that only one killing process is active at a time.
 
-# Restrictions / improvements still to do
+## Restrictions / Improvements still to do
 
 This lists potential restrictions still to do.  It is meant to be
 listed in order of ease of implementation, with low-hanging fruit
