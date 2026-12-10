@@ -9,6 +9,7 @@
  * interrupt, exception or syscall.  The layout is dictated by the hardware
  * format for the event frame, with software filling in the rest.
  */
+#ifdef __XEN__
 struct cpu_user_regs
 {
 #ifdef CONFIG_XEN_SHSTK
@@ -109,6 +110,8 @@ struct cpu_user_regs
      * struct cpu_info.  It must be 16-byte aligned.
      */
 };
+#endif /* __XEN__ */
+
 struct fred_info
 {
     /*
