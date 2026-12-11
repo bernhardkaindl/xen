@@ -41,6 +41,7 @@ It then covers the underlying accounting model and implementation details.
    accounting
    implementation
    terminology
+   code-review/index
 
 .. contents::
     :backlinks: entry
