@@ -207,6 +207,28 @@ try:
 except ImportError:
     logger.warning("m2r2 not found, Markdown files will not be converted.")
 
+# autosectionlabel allows referencing sections using their title, without
+# needing to add explicit labels to each section. Used by design documents.
+extensions.append("sphinx.ext.autosectionlabel")
+# Setting autosectionlabel_prefix_document to True allows disambiguating
+# between sections with the same title in different documents by prefixing
+# the label with the document path.
+autosectionlabel_prefix_document = True
+
+# Mermaid diagrams may be used in design documents.
+try:
+    import sphinxcontrib.mermaid
+
+    # Generate Mermaid diagrams as SVG using mermaidx during docs build
+    # to avoid downloading Mermaid.js and its dependencies from the web
+    # when viewing the documentation (as the diagrams are pre-rendered),
+    # avoiding security risks and data privacy issues (law compliance).
+    extensions.append("sphinxcontrib.mermaid")
+    mermaid_output_format = "svg"
+    mermaid_cmd = "mermaidx"
+except ImportError:
+    logger.warning("Mermaid plugin missing, diagrams will not be rendered.")
+
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
 
