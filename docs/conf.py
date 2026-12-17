@@ -22,7 +22,9 @@ import sys
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 import sphinx
+import sphinx.util.logging
 
+logger = sphinx.util.logging.getLogger(__name__)
 project = u'Xen'
 copyright = u'2019-%Y, The Xen development community'
 author = u'The Xen development community'
@@ -63,6 +65,14 @@ needs_sphinx = '1.4'
 # ones.
 extensions = []
 
+# Markdown to reStructuredText conversion using M2R2
+try:
+    import m2r2
+
+    extensions.append("m2r2")
+except ImportError:
+    logger.warning("m2r2 not found, Markdown files will not be converted.")
+
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
 
@@ -82,7 +92,9 @@ language = 'en'
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = [u'sphinx/output', 'Thumbs.db', '.DS_Store']
+exclude_patterns = [
+    "sphinx/output", "sphinx/.venv", "Thumbs.db", ".DS_Store", "*/orphaned"
+]
 
 # The name of the Pygments (syntax highlighting) style to use.
 pygments_style = None
