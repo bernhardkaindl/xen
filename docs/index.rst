@@ -51,21 +51,6 @@ kind of development environment.
    :maxdepth: 2
 
    hypervisor-guide/index
-   misc/ci
-
-
-Unsorted documents
-------------------
-
-Documents in need of some rearranging.
-
-.. toctree::
-   :maxdepth: 2
-
-   misc/xen-makefiles/makefiles
-   misra/index
-   fusa/index
-   misc/cache-coloring
 
 
 Miscellanea

@@ -15,3 +15,4 @@ and for those interested in the internal workings of Xen.
    launch/index
    nested-svm-cpu-features
    xenstore-migration
+   cache-coloring
