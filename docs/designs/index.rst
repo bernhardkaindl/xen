@@ -10,8 +10,9 @@ and for those interested in the internal workings of Xen.
 
 .. toctree::
    :maxdepth: 2
-   :numbered: 4
+   :numbered: 2
 
+   claims/index
    launch/index
    nested-svm-cpu-features
    xenstore-migration
