@@ -55,6 +55,20 @@ build: html txt pdf man-pages figs
 sphinx-html:
 	sphinx-build -b html . sphinx/html
 
+.PHONY: sphinx/.venv
+sphinx/.venv:
+	if [ ! -d sphinx/.venv ]; then python -m venv sphinx/.venv; fi
+	. sphinx/.venv/bin/activate && pip install -r requirements.txt
+
+.PHONY: sphinx-build
+sphinx-build: sphinx/.venv
+	. sphinx/.venv/bin/activate && $(MAKE) sphinx-html
+
+.PHONY: sphinx-autobuild
+sphinx-autobuild: sphinx/.venv
+	. sphinx/.venv/bin/activate && sphinx-autobuild \
+		--re-ignore '(^|/)(html|man[0-9]|pdf|txt|Makefile)(/|$$)' . sphinx/html
+
 .PHONY: html
 html: $(DOC_HTML) html/index.html
 
@@ -77,7 +91,7 @@ clean: clean-man-pages
 	$(MAKE) -C figs clean
 	rm -rf .word_count *.aux *.dvi *.bbl *.blg *.glo *.idx *~
 	rm -rf *.ilg *.log *.ind *.toc *.bak *.tmp core
-	rm -rf html txt pdf sphinx/html
+	rm -rf html txt pdf sphinx/html sphinx/.venv
 
 .PHONY: distclean
 distclean: clean
