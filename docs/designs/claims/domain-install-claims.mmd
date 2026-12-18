@@ -1,0 +1,28 @@
+flowchart TD
+    start(["<tt>domain_install_claims()</tt>
+<i>Note: the domain's <tt>page_alloc_lock</tt> is held throughout</i>"])
+    lock_heap["Acquire the page allocator's global <tt>heap_lock</tt>"]
+    active{"Has the domain has existing outstanding claims?"}
+    active_error["ret = -EINVAL"]
+    memory{"Enough unclaimed memory<br/>host-wide and per target node?"}
+    memory_error["ret = -ENOMEM"]
+    totals["Set claim totals in the domain's <tt>outstanding_claims</tt>"]
+    swap["Install new per-node array and return old array (for cleanup)"]
+    account["Update per-node claims in <tt>node_claimed_pages[node]</tt>"]
+    unlock_heap["Release the allocator's global <tt>heap_lock</tt>"]
+    finish(["Return ret to <tt>domain_set_claims()</tt>"])
+
+    start --> lock_heap --> active
+    active -- Yes --> active_error --> unlock_heap
+    active -- No --> memory
+    memory -- No --> memory_error --> unlock_heap
+    memory -- Yes --> totals --> swap --> account
+    account -- ret = 0 --> unlock_heap
+    unlock_heap --> finish
+
+    classDef lock fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+    classDef commit fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef error fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+    class lock_heap,unlock_heap lock
+    class totals,swap,account commit
+    class active_error,memory_error error

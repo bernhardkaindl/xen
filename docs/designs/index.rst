@@ -12,6 +12,7 @@ and for those interested in the internal workings of Xen.
    :maxdepth: 2
    :numbered: 2
 
+   claims/index
    launch/index
    nested-svm-cpu-features
    xenstore-migration
