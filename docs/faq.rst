@@ -1,7 +1,7 @@
 .. SPDX-License-Identifier: CC-BY-4.0
 
-Frequently Asked Questions
-==========================
+FAQ
+===
 
 How do I...
 -----------
